@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>🐍 Python Course – Sunshine T Academy</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    background:#0d1117;color:#e6edf3;
+    font-family:'Segoe UI',Tahoma,sans-serif;
+    min-height:100vh;direction:rtl;
+  }
+
+  /* ── Header ── */
+  .header{
+    background:linear-gradient(135deg,#161b22,#1e2329);
+    border-bottom:1px solid #30363d;
+    padding:22px 32px;text-align:center;
+  }
+  .header h1{font-size:1.8rem;color:#4ec9b0;letter-spacing:2px;}
+  .header p{color:#8b949e;font-size:0.9rem;margin-top:6px;}
+
+  /* ── Layout ── */
+  .layout{display:flex;height:calc(100vh - 97px);}
+
+  /* ── Left Flow Panel ── */
+  .flow-panel{
+    width:100%;overflow-y:auto;
+    padding:24px 20px;
+    transition:width 0.3s ease;
+  }
+  .flow-panel.narrowed{width:55%;}
+
+  /* ── Category ── */
+  .cat-header{
+    display:flex;align-items:center;gap:10px;
+    margin-bottom:14px;
+  }
+  .cat-dot{
+    width:14px;height:14px;border-radius:50%;flex-shrink:0;
+  }
+  .cat-label{
+    font-size:0.75rem;font-weight:700;letter-spacing:2px;
+    text-transform:uppercase;
+  }
+  .cat-line{flex:1;height:1px;background:#21262d;}
+
+  /* ── Cards Row ── */
+  .cards-row{
+    display:flex;flex-wrap:wrap;gap:10px;
+    padding-right:20px;
+    border-right:2px dashed var(--cat-color,#333);
+    margin-bottom:28px;
+  }
+
+  /* ── Lesson Card ── */
+  .lesson-card{
+    background:#161b22;
+    border:2px solid #30363d;
+    border-radius:12px;
+    padding:10px 14px;
+    cursor:pointer;min-width:120px;
+    text-align:right;
+    transition:all 0.2s ease;
+    position:relative;
+  }
+  .lesson-card:hover{
+    border-color:var(--lc,#4ec9b0);
+    background:color-mix(in srgb,var(--lc,#4ec9b0) 8%,#161b22);
+  }
+  .lesson-card.active{
+    border-color:var(--lc,#4ec9b0);
+    background:color-mix(in srgb,var(--lc,#4ec9b0) 15%,#161b22);
+    transform:translateY(-2px);
+    box-shadow:0 0 16px color-mix(in srgb,var(--lc,#4ec9b0) 40%,transparent);
+  }
+  .card-icon{font-size:1.3rem;margin-bottom:4px;}
+  .card-num{font-size:0.62rem;color:#8b949e;margin-bottom:2px;}
+  .card-title{
+    font-size:0.75rem;font-weight:600;line-height:1.3;color:#e6edf3;
+  }
+  .lesson-card.active .card-title{color:var(--lc,#4ec9b0);}
+
+  /* ── Legend ── */
+  .legend{
+    margin-top:16px;padding:14px 18px;
+    background:#161b22;border-radius:10px;
+    border:1px solid #21262d;
+    display:flex;flex-wrap:wrap;gap:12px;align-items:center;
+  }
+  .legend-label{font-size:0.75rem;color:#8b949e;}
+  .legend-item{display:flex;align-items:center;gap:5px;}
+  .legend-dot{width:10px;height:10px;border-radius:3px;}
+  .legend-text{font-size:0.72rem;color:#8b949e;}
+
+  /* ── Detail Panel ── */
+  .detail-panel{
+    width:45%;
+    border-right:1px solid #30363d;
+    background:#161b22;
+    overflow-y:auto;
+    display:flex;flex-direction:column;
+    animation:slideIn 0.25s ease;
+  }
+  @keyframes slideIn{from{opacity:0;transform:translateX(-10px);}to{opacity:1;transform:translateX(0);}}
+
+  .detail-header{
+    padding:20px 24px 16px;
+    border-bottom:1px solid #21262d;
+  }
+  .detail-top{display:flex;justify-content:space-between;align-items:flex-start;}
+  .detail-icon{font-size:1.8rem;margin-bottom:4px;}
+  .detail-meta{font-size:0.7rem;letter-spacing:1px;margin-bottom:4px;}
+  .detail-title{font-size:1.1rem;font-weight:700;color:#e6edf3;}
+
+  .btn-close{
+    background:none;border:1px solid #30363d;
+    border-radius:8px;color:#8b949e;
+    padding:6px 10px;cursor:pointer;font-size:0.8rem;
+  }
+  .btn-close:hover{border-color:#8b949e;}
+
+  /* nav buttons */
+  .nav-btns{display:flex;gap:8px;margin-top:14px;}
+  .btn-nav{
+    background:#21262d;border:1px solid #30363d;
+    border-radius:6px;color:#e6edf3;
+    padding:5px 12px;cursor:pointer;font-size:0.75rem;
+    font-family:'Segoe UI',sans-serif;
+  }
+  .btn-nav:disabled{color:#484f58;cursor:default;}
+  .btn-nav:not(:disabled):hover{background:#30363d;}
+
+  /* ── Tabs ── */
+  .tabs{
+    display:flex;border-bottom:1px solid #21262d;
+    background:#0d1117;
+  }
+  .tab-btn{
+    flex:1;padding:10px 4px;background:none;
+    border:none;border-bottom:2px solid transparent;
+    color:#8b949e;cursor:pointer;font-size:0.72rem;
+    font-family:'Segoe UI',sans-serif;transition:all 0.15s;
+  }
+  .tab-btn.active{background:#161b22;font-weight:600;}
+
+  /* ── Tab Content ── */
+  .tab-content{padding:20px 24px;flex:1;}
+
+  .section-label{font-size:0.78rem;color:#8b949e;margin-bottom:14px;}
+
+  /* concept item */
+  .concept-item{
+    display:flex;align-items:flex-start;gap:10px;
+    margin-bottom:12px;padding:12px 14px;
+    background:#0d1117;border-radius:8px;
+  }
+  .concept-num{
+    width:22px;height:22px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-size:0.7rem;font-weight:700;color:#0d1117;flex-shrink:0;
+  }
+  .concept-text{font-size:0.85rem;line-height:1.5;padding-top:1px;}
+
+  /* example block */
+  .example-block{margin-bottom:16px;}
+  .example-label-text{
+    font-size:0.7rem;margin-bottom:6px;letter-spacing:1px;
+  }
+  pre.code-pre{
+    background:#0d1117;
+    border:1px solid #21262d;
+    border-radius:8px;
+    padding:14px 16px;
+    font-size:0.78rem;line-height:1.7;
+    color:#e6edf3;overflow-x:auto;margin:0;
+    font-family:'Consolas','Courier New',monospace;
+    white-space:pre-wrap;word-break:break-word;
+    direction:ltr;text-align:left;
+  }
+
+  /* exercise item */
+  .exercise-item{
+    display:flex;align-items:flex-start;gap:10px;
+    margin-bottom:10px;padding:12px 14px;
+    background:#0d1117;border-radius:8px;
+    border:1px solid #21262d;
+    font-size:0.85rem;line-height:1.5;
+  }
+
+  /* homework box */
+  .hw-box{
+    padding:20px;border-radius:12px;
+    font-size:0.9rem;line-height:1.7;color:#e6edf3;
+  }
+  .hw-icon{font-size:1.5rem;margin-bottom:10px;}
+  .hw-hint{
+    margin-top:16px;padding:12px 14px;
+    background:#0d1117;border-radius:8px;
+    border:1px solid #21262d;
+    font-size:0.75rem;color:#8b949e;
+  }
+  .hw-hint strong{color:#e6edf3;}
+  .hw-filename{font-family:monospace;}
+
+  /* ── Print ── */
+  @media print{
+    *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;}
+    body{background:#0d1117!important;}
+    .layout{height:auto;flex-direction:column;}
+    .flow-panel,.flow-panel.narrowed{width:100%!important;}
+    .detail-panel{width:100%!important;border:none;}
+    .btn-close,.btn-nav,.nav-btns{display:none!important;}
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <h1>🌟 Sunshine T Academy</h1>
+  <p>🐍 خطة منهج Python للأطفال – 20 محاضرة | اضغط على أي محاضرة لعرض تفاصيلها</p>
+</div>
+
+<div class="layout">
+  <div class="flow-panel" id="flowPanel"><!-- cards rendered by JS --></div>
+  <div class="detail-panel" id="detailPanel" style="display:none;"></div>
+</div>
+
+<script>
+// ── DATA ──────────────────────────────────────────
+const lessons = [
+  {
+    id:1, title:"مقدمة + Print", icon:"👋", color:"#4ec9b0", category:"أساسيات",
+    concepts:["ما هو Python؟","كيف يعمل الكمبيوتر؟","print() أول أمر"],
+    examples:['print("Hello!")', 'print("My name is Ali")\nprint("I love coding!")', 'print("Welcome to Sunshine T Academy")\nprint("Let\'s learn Python!")\nprint("Have fun!")'],
+    exercises:["اطبع اسمك على الشاشة","اطبع 3 جمل مختلفة","اطبع اسم مدرستك"],
+    homework:"اكتب برنامج يطبع 5 أشياء تحبها"
+  },
+  {
+    id:2, title:"Variables – المتغيرات", icon:"📦", color:"#9cdcfe", category:"أساسيات",
+    concepts:["ما هو المتغير؟","كيف نحفظ بيانات؟","أنواع البيانات الأساسية"],
+    examples:['name = "Sara"\nprint(name)', 'age = 12\ncity = "Cairo"\nprint(age)\nprint(city)', 'pet = "Cat"\ncolor = "Orange"\nprint("My pet is a", pet)\nprint("Its color is", color)'],
+    exercises:["احفظ اسمك في متغير واطبعه","احفظ عمرك ومدينتك","احفظ 3 معلومات عنك واطبعها"],
+    homework:"اعمل بطاقة تعريف بك باستخدام 5 متغيرات"
+  },
+  {
+    id:3, title:"Input – إدخال البيانات", icon:"⌨️", color:"#ce9178", category:"أساسيات",
+    concepts:["input() لاستقبال بيانات المستخدم","ربط input مع print","التفاعل مع المستخدم"],
+    examples:['name = input("What is your name? ")\nprint("Hello", name)', 'color = input("Favorite color? ")\nprint("I like", color, "too!")', 'food = input("Favorite food? ")\ndrink = input("Favorite drink? ")\nprint("You like", food, "and", drink)'],
+    exercises:["اسأل المستخدم عن اسمه وحيّيه","اسأل عن اللون المفضل وردّ عليه","اعمل استبيان بـ 3 أسئلة"],
+    homework:"اعمل برنامج يسأل 5 أسئلة ويرد على كل إجابة"
+  },
+  {
+    id:4, title:"Numbers + Math", icon:"🔢", color:"#b5cea8", category:"أساسيات",
+    concepts:["الأرقام الصحيحة والعشرية","عمليات +  -  *  /","int() و float()"],
+    examples:["x = 10\ny = 5\nprint(x + y)", "price = 20\nquantity = 3\ntotal = price * quantity\nprint('Total:', total)", "a = int(input('First number: '))\nb = int(input('Second number: '))\nprint('Sum:', a + b)\nprint('Difference:', a - b)\nprint('Product:', a * b)"],
+    exercises:["احسب مجموع عددين من المستخدم","احسب سعر 3 منتجات","اعمل آلة حاسبة للجمع والطرح"],
+    homework:"احسب متوسط درجات 5 مواد دراسية"
+  },
+  {
+    id:5, title:"if / else – الشرط", icon:"🔀", color:"#c586c0", category:"تحكم في البرنامج",
+    concepts:["ما هو الشرط؟","if و else","المقارنات: > < == !="],
+    examples:["age = int(input('Enter age: '))\nif age >= 12:\n    print('You can join!')\nelse:\n    print('Too young')", "num = int(input('Enter a number: '))\nif num % 2 == 0:\n    print('Even')\nelse:\n    print('Odd')", "mark = int(input('Enter mark: '))\nif mark >= 50:\n    print('Passed ✅')\nelse:\n    print('Failed ❌')"],
+    exercises:["برنامج يحدد إذا العدد زوجي أو فردي","برنامج يحدد إذا الطالب نجح أو رسب","برنامج يحدد إذا الشخص كبير أو صغير"],
+    homework:"اعمل برنامج يحدد موسم السنة بناءً على رقم الشهر"
+  },
+  {
+    id:6, title:"if / elif / else", icon:"🌿", color:"#6a9955", category:"تحكم في البرنامج",
+    concepts:["شروط متعددة","elif للحالات الوسطى","ترتيب الشروط مهم"],
+    examples:["score = int(input('Score: '))\nif score >= 90:\n    print('Excellent!')\nelif score >= 70:\n    print('Good')\nelif score >= 50:\n    print('Pass')\nelse:\n    print('Try again')", "day = input('Enter day: ')\nif day == 'Friday':\n    print('Weekend!')\nelif day == 'Saturday':\n    print('Weekend!')\nelse:\n    print('School day')", "weather = input('Weather? ')\nif weather == 'sunny':\n    print('Play outside!')\nelif weather == 'rainy':\n    print('Stay inside')\nelse:\n    print('Have a nice day!')"],
+    exercises:["نظام تقييم من A إلى F","برنامج يحدد يوم إجازة أو دراسة","محدد الطقس والنصيحة المناسبة"],
+    homework:"اعمل برنامج تذكرة سينما بأسعار مختلفة حسب العمر"
+  },
+  {
+    id:7, title:"for loop – التكرار", icon:"🔄", color:"#dcdcaa", category:"الحلقات",
+    concepts:["لماذا نحتاج التكرار؟","for i in range()","التكرار على القوائم"],
+    examples:["for i in range(1, 6):\n    print(i)", "for i in range(3):\n    print('Hello!')", 'names = ["Ali", "Sara", "Omar"]\nfor name in names:\n    print("Welcome", name)'],
+    exercises:["اطبع الأرقام من 1 إلى 10","اطبع 'مرحبا' 5 مرات","اطبع أسماء 4 أصدقاء من قائمة"],
+    homework:"اطبع جدول ضرب أي رقم يختاره المستخدم"
+  },
+  {
+    id:8, title:"for loop مع الأرقام", icon:"📊", color:"#4ec9b0", category:"الحلقات",
+    concepts:["حساب المجموع في حلقة","range() بخطوات مختلفة","الحلقة مع العمليات الحسابية"],
+    examples:["for i in range(1, 11):\n    print(i * 2)", "total = 0\nfor i in range(1, 6):\n    total = total + i\nprint('Sum:', total)", "numbers = [10, 20, 30, 40, 50]\nfor num in numbers:\n    print(num, 'x2 =', num * 2)"],
+    exercises:["احسب مجموع الأرقام من 1 إلى 100","اطبع جدول الضرب","احسب متوسط قائمة أرقام"],
+    homework:"اعمل برنامج يحسب مجموع الأعداد الزوجية من 1 إلى 50"
+  },
+  {
+    id:9, title:"while loop", icon:"⏳", color:"#569cd6", category:"الحلقات",
+    concepts:["while ومتى نستخدمه؟","شرط الإيقاف","الفرق بين for و while"],
+    examples:["i = 1\nwhile i <= 5:\n    print(i)\n    i = i + 1", "count = 0\nwhile count < 3:\n    print('Hello!')\n    count = count + 1", "number = int(input('Guess (1-10): '))\nwhile number != 7:\n    print('Wrong!')\n    number = int(input('Try again: '))\nprint('Correct! 🎉')"],
+    exercises:["اطبع الأرقام من 10 إلى 1 بشكل عكسي","برنامج يظل يسأل حتى تكتب كلمة معينة","عدّاد يزيد بمقدار 5 حتى 50"],
+    homework:"اعمل لعبة تخمين الرقم بعدد محدود من المحاولات"
+  },
+  {
+    id:10, title:"Lists – القوائم", icon:"📋", color:"#ce9178", category:"هياكل البيانات",
+    concepts:["ما هي القائمة؟","الوصول للعناصر بالـ index","append() و len()"],
+    examples:['colors = ["Red", "Blue", "Green"]\nprint(colors)', 'animals = ["Cat", "Dog", "Bird"]\nprint("First:", animals[0])\nprint("Last:", animals[2])', 'fruits = ["Apple", "Banana"]\nfruits.append("Mango")\nprint(fruits)\nprint("Total:", len(fruits))'],
+    exercises:["اعمل قائمة بـ 5 ألوان واطبعها","أضف عنصر جديد لقائمة وشوف حجمها","اطبع أول وآخر عنصر في القائمة"],
+    homework:"اعمل قائمة مشتريات من 6 عناصر وأضف لها 2 جديد"
+  },
+  {
+    id:11, title:"Lists مع الحلقات", icon:"🔁", color:"#c586c0", category:"هياكل البيانات",
+    concepts:["التكرار على القوائم","دمج for مع if","معالجة عناصر القائمة"],
+    examples:['toys = ["Car", "Ball", "Doll"]\nfor toy in toys:\n    print("I have a", toy)', "scores = [80, 90, 70, 95]\nfor score in scores:\n    if score >= 85:\n        print(score, '– Excellent!')\n    else:\n        print(score, '– Good')", 'names = ["Ali", "Sara", "Omar", "Layla"]\ntotal = len(names)\nprint("Students:", total)\nfor name in names:\n    print("Hello,", name)'],
+    exercises:["اطبع كل عنصر في قائمة مع رقمه","اعثر على أكبر رقم في قائمة","اطبع فقط الأسماء التي تبدأ بحرف A"],
+    homework:"اعمل قائمة درجات 5 طلاب وطبع من نجح ومن رسب"
+  },
+  {
+    id:12, title:"Functions – الدوال", icon:"⚙️", color:"#dcdcaa", category:"الدوال",
+    concepts:["لماذا نستخدم الدوال؟","def لتعريف دالة","استدعاء الدالة"],
+    examples:["def say_hello():\n    print('Hello!')\n\nsay_hello()", "def greet(name):\n    print('Welcome,', name)\n\ngreet('Ali')\ngreet('Sara')", "def add(a, b):\n    result = a + b\n    print(a, '+', b, '=', result)\n\nadd(5, 3)\nadd(10, 20)"],
+    exercises:["اعمل دالة تطبع اسمك","اعمل دالة تستقبل اسم وتحييه","اعمل دالة تجمع عددين وتطبع الناتج"],
+    homework:"اعمل دالة تطبع نجمة ⭐ عدد معين من المرات"
+  },
+  {
+    id:13, title:"Functions مع return", icon:"↩️", color:"#b5cea8", category:"الدوال",
+    concepts:["return لإرجاع قيمة","استخدام نتيجة الدالة","الفرق بين print و return"],
+    examples:["def double(num):\n    return num * 2\n\nanswer = double(5)\nprint(answer)", "def is_even(num):\n    if num % 2 == 0:\n        return 'Even'\n    else:\n        return 'Odd'\n\nprint(is_even(4))\nprint(is_even(7))", "def get_grade(score):\n    if score >= 90:\n        return 'A'\n    elif score >= 70:\n        return 'B'\n    elif score >= 50:\n        return 'C'\n    else:\n        return 'F'\n\nmark = int(input('Score: '))\nprint('Grade:', get_grade(mark))"],
+    exercises:["دالة تحسب مربع عدد وترجع الناتج","دالة تحدد زوجي/فردي وترجع النتيجة","دالة تحدد التقدير بناءً على الدرجة"],
+    homework:"اعمل دالة تحسب مساحة مستطيل وترجع النتيجة"
+  },
+  {
+    id:14, title:"Strings – النصوص", icon:"📝", color:"#ce9178", category:"هياكل البيانات",
+    concepts:["upper() و lower()","len() لعد الحروف","replace() و slice"],
+    examples:['name = "sunshine"\nprint(name.upper())\nprint(name.capitalize())', 'sentence = "I love Python"\nprint(len(sentence))\nprint(sentence.replace("Python", "coding"))', 'word = input("Enter a word: ")\nprint("Length:", len(word))\nprint("Uppercase:", word.upper())\nprint("Reversed:", word[::-1])'],
+    exercises:["حوّل جملة لحروف كبيرة وصغيرة","احسب عدد حروف اسمك","اعكس أي كلمة يكتبها المستخدم"],
+    homework:"اعمل برنامج يتحقق إذا كانت الكلمة palindrome"
+  },
+  {
+    id:15, title:"Dictionaries – القواموس", icon:"📖", color:"#9cdcfe", category:"هياكل البيانات",
+    concepts:["key: value","الوصول للبيانات بالمفتاح","التكرار على القاموس"],
+    examples:['student = {"name": "Ali", "age": 12}\nprint(student["name"])\nprint(student["age"])', 'pet = {"name": "Fluffy", "type": "Cat", "color": "White"}\nfor key in pet:\n    print(key, ":", pet[key])', 'scores = {"Ali": 90, "Sara": 85, "Omar": 70}\nfor name in scores:\n    if scores[name] >= 85:\n        print(name, "– Excellent!")\n    else:\n        print(name, "– Good")'],
+    exercises:["اعمل قاموس لبطاقة تعريف شخصية","اطبع كل مفاتيح وقيم القاموس","ابحث عن طالب في قاموس درجات"],
+    homework:"اعمل قاموس لـ 5 طلاب ودرجاتهم وطبع الأعلى"
+  },
+  {
+    id:16, title:"Mini Project 1 🎮", icon:"🎮", color:"#4ec9b0", category:"مشاريع",
+    concepts:["import random","random.randint()","دمج while + if في مشروع حقيقي"],
+    examples:["import random\nsecret = random.randint(1, 10)\ntries = 0\nprint('Guess a number from 1 to 10!')", "while True:\n    guess = int(input('Your guess: '))\n    tries += 1\n    if guess < secret:\n        print('Too low! ⬆️')\n    elif guess > secret:\n        print('Too high! ⬇️')", "    else:\n        print('Correct! 🎉 in', tries, 'tries!')\n        break"],
+    exercises:["شغّل اللعبة وجرّبها","غيّر النطاق من 10 إلى 20","أضف حد أقصى للمحاولات"],
+    homework:"أضف للعبة نظام نقاط بناءً على عدد المحاولات"
+  },
+  {
+    id:17, title:"Mini Project 2 🧮", icon:"🧮", color:"#dcdcaa", category:"مشاريع",
+    concepts:["float() للأرقام العشرية","دالة كاملة لمشروع","التحقق من القسمة على صفر"],
+    examples:["def calculator():\n    a = float(input('First number: '))\n    b = float(input('Second number: '))\n    op = input('Operation (+,-,*,/): ')", "    if op == '+':\n        print('Result:', a + b)\n    elif op == '-':\n        print('Result:', a - b)\n    elif op == '*':\n        print('Result:', a * b)", "    elif op == '/':\n        if b != 0:\n            print('Result:', a / b)\n        else:\n            print(\"Can't divide by zero!\")\n\ncalculator()"],
+    exercises:["جرّب الآلة الحاسبة بعمليات مختلفة","أضف عملية الباقي %","اعمل حلقة تخلي الآلة تشتغل مرات متعددة"],
+    homework:"أضف عملية القوة ** وحوّل الآلة لتعمل بشكل مستمر"
+  },
+  {
+    id:18, title:"Mini Project 3 📋", icon:"📋", color:"#c586c0", category:"مشاريع",
+    concepts:["القوائم الديناميكية","القائمة كنظام متكامل","while مع menu"],
+    examples:["tasks = []\nwhile True:\n    print('1. Add task')\n    print('2. Show tasks')\n    print('3. Quit')\n    choice = input('Choose: ')", "    if choice == '1':\n        task = input('Enter task: ')\n        tasks.append(task)\n        print('Task added! ✅')", "    elif choice == '2':\n        for i in range(len(tasks)):\n            print(i+1, '-', tasks[i])\n    elif choice == '3':\n        print('Goodbye! 👋')\n        break"],
+    exercises:["جرّب إضافة وعرض المهام","أضف خيار لحذف مهمة","أضف خيار لتعديل مهمة"],
+    homework:"أضف نظام أولوية للمهام (عالية/متوسطة/منخفضة)"
+  },
+  {
+    id:19, title:"Mini Project 4 📊", icon:"📊", color:"#569cd6", category:"مشاريع",
+    concepts:["دوال مع قواميس وقوائم","بناء نظام متكامل","تنظيم البيانات"],
+    examples:["def get_grade(score):\n    if score >= 90: return 'Excellent ⭐'\n    elif score >= 75: return 'Very Good 👍'\n    elif score >= 50: return 'Pass ✅'\n    else: return 'Fail ❌'", "students = []\nn = int(input('How many students? '))\nfor i in range(n):\n    name = input('Name: ')\n    score = int(input('Score: '))\n    grade = get_grade(score)\n    students.append({'name':name,'score':score,'grade':grade})", "print('\\n=== Results ===')\nfor s in students:\n    print(s['name'], '–', s['score'], '–', s['grade'])"],
+    exercises:["أدخل بيانات 3 طلاب وشوف النتيجة","أضف حساب متوسط الدرجات","اطبع اسم الطالب الأول"],
+    homework:"أضف إحصائيات: الأعلى والأدنى والمتوسط"
+  },
+  {
+    id:20, title:"Final Project 🏆", icon:"🏆", color:"#ffd700", category:"مشاريع",
+    concepts:["دمج كل المفاهيم","قوائم من القواميس","نظام تقييم نهائي"],
+    examples:['questions = [\n    {"q": "What is 5+3?", "a": "8"},\n    {"q": "Capital of Egypt?", "a": "cairo"},\n    {"q": "Days in a week?", "a": "7"},\n]', "score = 0\nname = input('Enter your name: ')\nprint('Welcome,', name, '! Quiz time 🎮')\nfor item in questions:\n    answer = input(item['q'] + ' → ').lower()\n    if answer == item['a']:\n        print('Correct! ✅')\n        score += 1\n    else:\n        print('Wrong! Answer:', item['a'])", "print('\\n=== Final Score ===')\nprint(name, 'got', score, 'out of', len(questions))\nif score == len(questions):\n    print('Python Star! 🌟')\nelif score >= 2:\n    print('Great job! 💪')\nelse:\n    print('Keep practicing! 📚')"],
+    exercises:["شغّل لعبة الأسئلة كاملة","أضف 3 أسئلة جديدة بنفسك","أضف مؤقت زمني لكل سؤال"],
+    homework:"🎓 مشروع التخرج: اعمل لعبة أسئلة عن مادة مدرسية تحبها بـ 10 أسئلة ونظام نقاط"
+  }
+];
+
+const categories = [
+  {name:"أساسيات", color:"#4ec9b0"},
+  {name:"تحكم في البرنامج", color:"#c586c0"},
+  {name:"الحلقات", color:"#dcdcaa"},
+  {name:"هياكل البيانات", color:"#9cdcfe"},
+  {name:"الدوال", color:"#b5cea8"},
+  {name:"مشاريع", color:"#ffd700"},
+];
+
+const exerciseIcons = ["📌","✏️","🧩"];
+
+// ── STATE ─────────────────────────────────────────
+let selected = null;
+let activeTab = "concepts";
+
+// ── RENDER FLOW ───────────────────────────────────
+function renderFlow() {
+  const panel = document.getElementById("flowPanel");
+  let html = "";
+  categories.forEach(cat => {
+    const catLessons = lessons.filter(l => l.category === cat.name);
+    html += `
+      <div class="cat-header">
+        <div class="cat-dot" style="background:${cat.color};box-shadow:0 0 8px ${cat.color}66;"></div>
+        <span class="cat-label" style="color:${cat.color};">${cat.name}</span>
+        <div class="cat-line"></div>
+      </div>
+      <div class="cards-row" style="--cat-color:${cat.color}44;">
+    `;
+    catLessons.forEach(l => {
+      const isActive = selected === l.id;
+      html += `
+        <button class="lesson-card${isActive?' active':''}"
+          style="--lc:${l.color};"
+          onclick="selectLesson(${l.id})">
+          <div class="card-icon">${l.icon}</div>
+          <div class="card-num">محاضرة ${l.id}</div>
+          <div class="card-title">${l.title}</div>
+        </button>
+      `;
+    });
+    html += `</div>`;
+  });
+
+  // Legend
+  html += `<div class="legend"><span class="legend-label">المراحل:</span>`;
+  categories.forEach(cat => {
+    html += `<div class="legend-item">
+      <div class="legend-dot" style="background:${cat.color};"></div>
+      <span class="legend-text">${cat.name}</span>
+    </div>`;
+  });
+  html += `</div>`;
+  panel.innerHTML = html;
+}
+
+// ── RENDER DETAIL ─────────────────────────────────
+function renderDetail() {
+  const panel = document.getElementById("detailPanel");
+  if (!selected) { panel.style.display = "none"; return; }
+  panel.style.display = "flex";
+
+  const l = lessons.find(x => x.id === selected);
+
+  // Tab content
+  let tabContent = "";
+  if (activeTab === "concepts") {
+    tabContent = `<div class="section-label">المفاهيم الأساسية في هذه المحاضرة:</div>`;
+    l.concepts.forEach((c, i) => {
+      tabContent += `
+        <div class="concept-item" style="border:1px solid ${l.color}22;">
+          <div class="concept-num" style="background:${l.color};">${i+1}</div>
+          <span class="concept-text">${c}</span>
+        </div>`;
+    });
+  } else if (activeTab === "examples") {
+    tabContent = `<div class="section-label">3 أمثلة تطبيقية بالتدرج:</div>`;
+    l.examples.forEach((ex, i) => {
+      const safeCode = ex.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+      tabContent += `
+        <div class="example-block">
+          <div class="example-label-text" style="color:${l.color};">◆ Example ${i+1}</div>
+          <pre class="code-pre" style="border-right:3px solid ${l.color};">${safeCode}</pre>
+        </div>`;
+    });
+  } else if (activeTab === "exercises") {
+    tabContent = `<div class="section-label">تدريبات داخل الحصة:</div>`;
+    l.exercises.forEach((ex, i) => {
+      tabContent += `
+        <div class="exercise-item">
+          <span>${exerciseIcons[i]||"📌"}</span>
+          <span>${ex}</span>
+        </div>`;
+    });
+  } else if (activeTab === "homework") {
+    tabContent = `
+      <div class="section-label">واجب منزلي:</div>
+      <div class="hw-box" style="background:linear-gradient(135deg,${l.color}11,#0d1117);border:1px solid ${l.color}44;border-right:4px solid ${l.color};">
+        <div class="hw-icon">📚</div>
+        ${l.homework}
+      </div>
+      <div class="hw-hint">
+        💡 <strong>تعليمات:</strong> احفظ الكود في ملف .py باسم
+        <span class="hw-filename" style="color:${l.color};">lesson${l.id}_homework.py</span>
+      </div>`;
+  }
+
+  const tabs = [
+    {key:"concepts",label:"💡 المفاهيم"},
+    {key:"examples",label:"💻 الأمثلة"},
+    {key:"exercises",label:"✏️ التدريبات"},
+    {key:"homework",label:"📚 الواجب"},
+  ];
+
+  panel.innerHTML = `
+    <div class="detail-header" style="background:linear-gradient(135deg,${l.color}11,#161b22);">
+      <div class="detail-top">
+        <div>
+          <div class="detail-icon">${l.icon}</div>
+          <div class="detail-meta" style="color:${l.color};">محاضرة ${l.id} • ${l.category}</div>
+          <div class="detail-title">${l.title}</div>
+        </div>
+        <button class="btn-close" onclick="closeDetail()">✕</button>
+      </div>
+      <div class="nav-btns">
+        <button class="btn-nav" onclick="goLesson(${l.id-1})" ${l.id===1?'disabled':''}>← السابق</button>
+        <button class="btn-nav" onclick="goLesson(${l.id+1})" ${l.id===20?'disabled':''}>التالي →</button>
+      </div>
+    </div>
+
+    <div class="tabs">
+      ${tabs.map(t => `
+        <button class="tab-btn${activeTab===t.key?' active':''}"
+          style="${activeTab===t.key?`border-bottom:2px solid ${l.color};color:${l.color};`:''}"
+          onclick="switchTab('${t.key}')">${t.label}</button>
+      `).join('')}
+    </div>
+
+    <div class="tab-content">${tabContent}</div>
+  `;
+}
+
+// ── ACTIONS ───────────────────────────────────────
+function selectLesson(id) {
+  selected = (selected === id) ? null : id;
+  activeTab = "concepts";
+  const fp = document.getElementById("flowPanel");
+  fp.classList.toggle("narrowed", selected !== null);
+  renderFlow();
+  renderDetail();
+}
+
+function closeDetail() {
+  selected = null;
+  document.getElementById("flowPanel").classList.remove("narrowed");
+  renderFlow();
+  renderDetail();
+}
+
+function goLesson(id) {
+  if (id < 1 || id > 20) return;
+  selected = id;
+  activeTab = "concepts";
+  renderFlow();
+  renderDetail();
+}
+
+function switchTab(tab) {
+  activeTab = tab;
+  renderDetail();
+}
+
+// ── INIT ──────────────────────────────────────────
+renderFlow();
+renderDetail();
+</script>
+</body>
+</html>
